@@ -1,13 +1,8 @@
 ﻿using GameService.Domain.ValueObjects;
 using GameService.Infrastructure.SteamApi.Models.GameSchemaResponse;
 using GameService.Infrastructure.SteamApi.Models.GamesResponse;
-using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Linq;
+using Microsoft.Extensions.Configuration;
 using System.Net.Http.Json;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GameService.Infrastructure.SteamApi
 {
@@ -17,11 +12,12 @@ namespace GameService.Infrastructure.SteamApi
         private readonly string _apiKey;
         private const string SteamBaseUri = "https://api.steampowered.com";
 
-        public SteamApiClient(HttpClient httpClient)
+        public SteamApiClient(HttpClient httpClient, IConfiguration configuration)
         {
             _httpClient = httpClient;
-            _apiKey = Environment.GetEnvironmentVariable("STEAM_API_KEY")
-              ?? throw new Exception("STEAM_API_KEY environment variable not found.");
+            // Read through IConfiguration so the key can come from user-secrets or an environment variable.
+            _apiKey = configuration["STEAM_API_KEY"]
+              ?? throw new InvalidOperationException("STEAM_API_KEY is not configured. Set it with dotnet user-secrets or an environment variable.");
         }
         public async Task<GameSchemaResponse?> GetAppDetails(int appId)
         {

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="GameService.Application/GameService.Application.csproj" />
+  <Project Path="GameService.Domain/GameService.Domain.csproj" />
+  <Project Path="GameService.Infrastructure/GameService.Infrastructure.csproj" />
+  <Project Path="GameService.Tests/GameService.Tests.csproj" />
+  <Project Path="GameServiceApi/GameService.Api.csproj" />
+</Solution>
